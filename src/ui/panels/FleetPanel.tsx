@@ -1,3 +1,4 @@
+import { Craft } from '../components/Craft';
 import { useState } from 'react';
 import { useGame, type FleetStatusFilter } from '../../store/useGame';
 import {
@@ -163,6 +164,7 @@ function ShipCard({ game, ship }: { game: GameState; ship: Ship }) {
   return (
     <article className={`ship ship-${ship.type}`}>
       <div className="ship-top">
+        <Craft type={ship.type} />
         <strong>{ship.name}</strong>
         <span className="muted small">{spec.name}{ship.type === 'freighter' ? ` · ${fmtKg(shipCapacity(game, 'freighter'))} kg hold` : ''}</span>
       </div>

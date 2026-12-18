@@ -1,3 +1,4 @@
+import { Craft } from '../components/Craft';
 import { useState } from 'react';
 import { useGame } from '../../store/useGame';
 import {
@@ -77,7 +78,8 @@ function BlueprintCard({ game, bp }: { game: GameState; bp: Blueprint }) {
   const full = bp.max !== undefined && count !== null && count >= bp.max;
   return (
     <article className="bp">
-      <div className="bp-top">
+      {bp.ship && <Craft type={bp.ship} />}
+        <div className="bp-top">
         <strong>{bp.name}</strong>
         <span className="muted small">{bp.days} days{count !== null && bp.max ? ` · ${count}/${bp.max}` : ''}</span>
       </div>

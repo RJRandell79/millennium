@@ -32,14 +32,14 @@ export function TopBar() {
       </div>
       <div className="topbar-row controls">
         <button className="btn btn-step" onClick={() => { setSpeed('paused'); step(); }} disabled={!!game.outcome}>Next day</button>
-        <button className={`btn ${speed === 'run' ? 'active' : ''}`} onClick={() => setSpeed(speed === 'run' ? 'paused' : 'run')} disabled={!!game.outcome} aria-label="Run">
-          {speed === 'run' ? '❚❚' : '▶'}
+        <button className={`btn ${speed === 'run' ? 'active' : ''}`} onClick={() => setSpeed(speed === 'run' ? 'paused' : 'run')} disabled={!!game.outcome} aria-label={speed === 'run' ? 'Pause' : 'Run'}>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d={speed === 'run' ? 'M5 4h5v16H5zM14 4h5v16h-5z' : 'M5 3v18l15-9z'} /></svg>
         </button>
-        <button className={`btn ${speed === 'fast' ? 'active' : ''}`} onClick={() => setSpeed(speed === 'fast' ? 'paused' : 'fast')} disabled={!!game.outcome} aria-label="Fast forward">
-          {speed === 'fast' ? '❚❚' : '▶▶'}
+        <button className={`btn ${speed === 'fast' ? 'active' : ''}`} onClick={() => setSpeed(speed === 'fast' ? 'paused' : 'fast')} disabled={!!game.outcome} aria-label={speed === 'fast' ? 'Pause' : 'Fast forward'}>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d={speed === 'fast' ? 'M5 4h5v16H5zM14 4h5v16h-5z' : 'M1 4v16l11-8zM12 4v16l11-8z'} /></svg>
         </button>
         <button className={`tracking ${tracking ? 'hot' : ''}`} onClick={() => { setTab('base'); setInst('moonbase'); }}>
-          TRACKING: {tracking}{tracking ? ` · ETA ${nextEta}d` : ''}
+          {tracking ? 'RAID ' + tracking : 'All clear'}{tracking ? ` · ETA ${nextEta}d` : ''}
         </button>
       </div>
       {tracking > 0 && <div className="alert-strip"><span>ALERT</span></div>}

@@ -1,0 +1,193 @@
+@import '@fontsource/barlow-condensed/latin-600.css';
+@import '@fontsource/ibm-plex-sans/latin-400.css';
+@import '@fontsource/ibm-plex-sans/latin-600.css';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+
+/* Launch and command deck */
+.title { justify-content:flex-start; padding:5vh 7vw; background:#090b0e }
+.title-stars { background:linear-gradient(90deg,#090b0efc 3%,#090b0ee6 30%,transparent 72%),url('./art/horizon.webp') 30% center/cover }
+.title-stars::after { display:none }
+.title-card { width:min(404px,100%); background:none; border:none; padding:0; backdrop-filter:none }
+.title h1 { font:600 clamp(36px,10vw,62px)/1 var(--display); letter-spacing:.035em; text-shadow:none }
+.title-kicker,.credit { color:var(--amber); font:12px var(--mono); letter-spacing:.14em }
+.credit { position:absolute; bottom:16px; right:24px; color:var(--text); font-size:10px }
+.title-sub { font:400 17px/1.5 var(--sans); color:var(--text); max-width:36ch }
+.title-opts label { color:var(--text) }
+.shell { max-width:1600px; background:radial-gradient(ellipse at top left,#282d30,transparent 62%),var(--bg) }
+.main { padding:clamp(10px,1.5vw,24px) max(10px,2vw); overflow-wrap:anywhere }
+.topbar,.tabbar { flex:none; background:#111518; border:0; box-shadow:none }
+.topbar { border-bottom:1px solid var(--hi) }
+.clock-date { color:var(--text); text-shadow:none }
+.tracking { background:transparent; color:var(--green); border:0; text-transform:uppercase }
+.tracking.hot { color:#fff; background:#842f28; animation:none }
+.alert-strip { background:#d45645; height:3px; animation:none }
+.alert-strip span { display:none }
+.tabbar { position:static; width:100%; max-width:none; border-top:1px solid var(--hi) }
+.tab { padding:10px 0; gap:4px }
+.tab-label { font:600 13px var(--display); letter-spacing:.05em }
+.badge { background:var(--amber); color:var(--bg); top:4px; font-size:10px }
+.tab.active { background:linear-gradient(#d4a45d1c,transparent) }
+.tab.active::before { top:-1px }
+.btn,.btn.active,.btn.danger,.btn:active:not(:disabled) { background:#30383d; color:var(--text); border:1px solid #515a60; border-radius:5px; min-height:40px }
+.btn.danger { color:var(--red); border-color:currentColor }
+.btn-step,.btn.active,.btn.big,.modal-actions>.btn:last-child:not(.ghost) { background:linear-gradient(#efcb93,#d4a45d); color:#211b13; border-color:#edc17f }
+.btn.ghost { background:#12171ac9 }
+button:focus-visible,select:focus-visible,input:focus-visible,.dept:focus { outline:2px solid var(--amber); outline-offset:1px }
+@media (hover:hover) {
+ button:enabled:hover,.file:hover { filter:brightness(1.22); box-shadow:inset 0 0 0 1px #ffffff50 }
+}
+select,input { max-width:100%; min-width:0; accent-color:var(--amber) }
+select:not(.inst-select select),input:not([type=checkbox]) { background:#101416; border:1px solid var(--hi); border-radius:4px; padding:8px }
+.segmented button,.fchip,.toggle,.iconbtn { min-height:36px }
+.segmented button { min-width:0; overflow-wrap:anywhere }
+.panel,.modal { background:var(--panel); border:none; border-radius:6px; box-shadow:0 5px 18px #0002 }
+.panel-head { padding:10px 14px; background:transparent; border-bottom:1px solid #ffffff17 }
+.panel-head h2,.obj-head { font:600 18px var(--display); color:var(--accent,var(--amber)); letter-spacing:.08em }
+.panel-body { padding:12px }
+.modal { padding:clamp(16px,3vw,30px); border-top:3px solid var(--amber); box-shadow:0 18px 80px #0009 }
+.modal h2,.overview-title h1 { font:600 28px/1.12 var(--display); letter-spacing:.025em }
+.modal p { color:var(--text) }
+.modal-back { backdrop-filter:blur(5px); background:#030608b8 }
+.modal-head { color:var(--amber) }
+.blink { animation:none }
+.pilot { display:flex; align-items:center; gap:12px; margin:8px 0 14px; font:600 20px var(--display) }
+.pilot::before { content:''; width:60px; height:68px; background:url('./art/sana.webp') center 30%/cover; border-radius:3px }
+.pilot small { display:block; color:var(--muted); font:12px var(--mono) }
+
+/* Installation */
+.surface { position:relative; aspect-ratio:16/9; --exterior:url('./art/base.webp'); background:var(--exterior) center/100% 100%; isolation:isolate }
+.surface::before { content:''; position:absolute; inset:0; background:linear-gradient(transparent 76%,#080a0dcc) }
+.earthlight { position:absolute; top:1.7%; left:90.6%; width:5.6%; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle at 32% 20%,white,#56b7e9 40%,#082843 70%); mix-blend-mode:color }
+.markers,.site span { background:#0c1014e6; color:#fff; border:1px solid #ffffff54; border-radius:3px; font:600 clamp(11px,1.05vw,15px) var(--sans); padding:4px 7px; white-space:nowrap }
+.markers { position:absolute; left:2%; top:3%; color:var(--amber); font:11px var(--mono); padding:7px }
+.site { position:absolute; transform:translate(-50%,-50%); min-height:44px; padding:0; background:none; border:0 }
+.site span { display:flex; align-items:center; gap:6px }
+.site span::before { content:''; width:6px; height:6px; background:var(--green); border-radius:50%; box-shadow:0 0 8px currentColor; animation:beacon 4s ease-in-out infinite }
+@keyframes beacon { 50% { opacity:.55 } }
+.site.issue span { border-color:var(--red) }
+.site.issue span::before { background:var(--red) }
+.site:focus span,.site:hover span { color:#17120d; background:var(--amber) }
+.surface-readout { position:absolute; bottom:3%; left:3%; font:clamp(10px,1vw,13px) var(--mono); color:white; text-shadow:0 1px 3px black }
+.basescene { height:auto; aspect-ratio:3 }
+.stat { background:none; border:none; padding:4px }
+.stat-value { color:var(--text); font-weight:400 }
+.growth { padding-bottom:14px }
+.depts { gap:4px }
+.dept,.ship,.rs button,.log button { border-width:0 0 0 2px; padding:10px 12px }
+.dept:focus { background:#302a21 }
+.dept-name { font:600 17px var(--display); letter-spacing:.055em; color:var(--cyan) }
+.dept-top,.dept-meta,.q-top,.ship-top,.launch-row { flex-wrap:wrap }
+.dept-detail { font-size:13px }
+.obj-list { gap:6px }
+.obj-list li { padding:4px 0; border-bottom:1px solid #ffffff0e }
+
+/* Specialist stations */
+[data-tab=map] { --accent:#94cadd }
+[data-tab=research] { --accent:#93d4c2 }
+[data-tab=fleet] { --accent:#b2c9e0 }
+[data-tab=build] { --accent:#e9aa79 }
+[data-tab=log] { --accent:#9bc5d2 }
+[data-tab=archive] { --accent:#daba90 }
+.station { display:flex; align-items:center; gap:14px; color:var(--accent); margin-bottom:16px }
+.station h1 { font:600 clamp(24px,3vw,38px)/1.15 var(--display); letter-spacing:.035em; color:var(--text) }
+.station::after { content:''; flex:1; height:1px; background:linear-gradient(90deg,var(--accent),transparent); opacity:.4 }
+.station span { order:1; font:12px var(--mono); text-align:right }
+.station,.main>.stack { max-width:1420px; margin-inline:auto }
+.main[data-tab=archive] > *,.main[data-tab=log] > * { max-width:880px }
+.doc-open { background:#282722; border-left-color:var(--amber) }
+.doc-body { margin-inline:auto; font:17px/1.65 Georgia,serif; color:#efe6d8 }
+.doc-title { font:600 17px var(--sans) }
+.doc-head { padding:16px }
+.log button { gap:5px; font-size:15px }
+.log-date { color:var(--accent) }
+.bp { background:linear-gradient(120deg,#212729,#191d20); padding:14px; border:none; gap:5px }
+.bp-top strong,.proj-name { font:600 21px var(--display) }
+.ship-top strong { font:600 20px var(--display); letter-spacing:.04em }
+.ship-status { line-height:1.6 }
+.rs button { height:100%; gap:6px; border-radius:4px }
+.rs-top { width:100% }
+.rs-locked button,.rs-done button { opacity:1; color:var(--muted); background:#121619 }
+.rs-locked .neg { color:#d8ad99 }
+.map-panel { background:var(--bg) }
+.world { gap:6px; padding:12px 4px; background:radial-gradient(ellipse at top,#253139,#121619); border:none }
+.stack>*,.panel-body,.ship-actions>* { min-width:0 }
+@media(min-width:760px) {
+ .topbar { display:flex; align-items:center; padding:12px 2vw; gap:4vw }
+ .topbar-row:first-child { flex:1; min-width:0 }
+ .topbar-row + .topbar-row { margin:0 }
+ .alert-strip { position:absolute; inset:auto 0 0; margin:0 }
+ .tabbar { padding-inline:8% }
+ .tab-label { font-size:15px }
+ .catalogue,.research,.obj-list { grid-template-columns:repeat(2,minmax(0,1fr)) }
+ [data-tab=fleet] .panel-body { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:10px }
+ .ship { margin:0 }
+ .log button { display:grid; grid-template-columns:130px 1fr; padding:16px }
+ .log button>* { grid-column:2 }
+ .log .log-date { grid-column:1; grid-row:1; padding-top:3px }
+}
+@media(min-width:1000px) {
+ .installation,[data-tab=map]>.stack,[data-tab=build]>.stack { display:grid; grid-template-columns:minmax(0,1.9fr) minmax(340px,1fr); align-items:start; gap:18px }
+ .operations { grid-column:2 }
+ [data-tab=build]>.stack { grid-template-columns:minmax(310px,1fr) minmax(0,2fr) }
+ .solarmap { height:min(62vh,55vw) }
+ .map-panel,[data-tab=build]>.stack>:first-child { position:sticky; top:0 }
+ .restable { font-size:15px }
+ .overview-title,.statgrid,.growth { padding-inline:20px }
+ .research { grid-template-columns:repeat(3,minmax(0,1fr)) }
+}
+@media(max-width:759px) {
+ .title { padding:clamp(150px,28vh,270px) 6vw 54px; justify-content:center }
+ .title-stars { background:linear-gradient(transparent 7%,#090b0e 36%),url('./art/horizon.webp') center top/auto 39% no-repeat }
+ .title h1 { font-size:clamp(34px,11vw,54px) }
+ .inst-label { display:none }
+ .station { gap:8px; margin:4px auto 12px }
+ .station span { font-size:10px }
+ .controls .btn { padding:7px 10px }
+ .tracking { padding:7px 2px; font-size:11px }
+ .tab-label { font-size:clamp(10px,2.9vw,13px); letter-spacing:0 }
+ .segmented button { font-size:12px; flex:auto }
+ .site span { padding:3px 4px; gap:3px }
+ .markers { padding:4px; font-size:10px }
+ .statgrid { grid-template-columns:1fr 1fr }
+ .stat-value { font-size:13px }
+ .stat:last-child:nth-child(3) { grid-column:1/-1 }
+}
+@media(prefers-reduced-motion:reduce) {
+ *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important }
+}
+
+/* Keep the settlement and station controls reachable on narrow displays. */
+.controls svg { display:block }
+.craft { display:block; width:84px; color:var(--accent); flex:none }
+.bp .craft { width:100%; height:70px; margin:0 0 10px; background:repeating-linear-gradient(0deg,#ffffff05 0 1px,transparent 1px 12px),repeating-linear-gradient(90deg,#ffffff05 0 1px,transparent 1px 12px) }
+.ship-top { align-items:center; gap:8px }
+.ship-top .muted { margin-left:auto }
+.markers.expand { left:auto; right:12% }
+.viewer { padding:0; border:none; background:#030507; width:100vw; max-width:100vw; height:100%; max-height:100%; overflow:auto }
+.viewer::backdrop { background:black }
+.panorama { width:100%; min-width:min(1480px,175vh); height:100%; background:var(--exterior) center/contain no-repeat }
+.viewer .markers { position:fixed; top:max(16px,env(safe-area-inset-top)); left:max(16px,env(safe-area-inset-left)); padding:12px }
+@media(min-width:1000px) {
+ .depts { grid-template-columns:1fr }
+ .installation>.panel { grid-column:1/-1 }
+ .restable { max-width:100% }
+ .obj-list { grid-template-columns:1fr 1fr }
+}
+@media(max-width:759px) {
+ .title-stars { background-position:center,66% top }
+ .title-opts select,.title-opts input,.ship-actions select { font-size:16px }
+ .site { min-height:38px }
+ .site span { font-size:clamp(10px,2.9vw,13px) }
+ .markers { min-height:28px }
+ .surface-readout { font-size:clamp(9px,2.6vw,13px) }
+}
+.toast { width:max-content }
+.toast .pilot { margin:0 0 6px }
+.toast .pilot::before { width:44px; height:48px }
+@media(max-height:500px) {
+ .topbar { padding-block:3px }
+ .tab { padding-block:4px }
+ .tab svg { height:18px }
+ .controls .btn { min-height:32px }
+ .modal { max-height:86dvh }
+}

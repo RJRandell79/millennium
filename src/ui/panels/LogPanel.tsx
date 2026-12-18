@@ -1,3 +1,4 @@
+import { FlightLead } from '../Command';
 import { useState } from 'react';
 import { useGame } from '../../store/useGame';
 import { formatDate, type MessageKind } from '../../engine';
@@ -26,6 +27,7 @@ export function LogPanel() {
             <li key={m.id} className={`log-${m.kind}`}>
               <button onClick={() => jump(m.ref)} disabled={!m.ref}>
                 <span className="log-date mono">{formatDate(m.day)}</span>
+                {m.title.startsWith('Raid inbound:') && <FlightLead />}
                 <strong>{m.title}</strong>
                 <span>{m.text}</span>
               </button>

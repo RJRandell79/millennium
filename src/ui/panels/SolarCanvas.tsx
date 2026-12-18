@@ -6,8 +6,8 @@ const INNER_AU = 3.4;
 const OUTER_AU = 42;
 
 const SHIP_COLORS: Record<string, string> = {
-  probe: '#9fd3ff', surveyor: '#7fe3ff', colonyShip: '#8dff7a', freighter: '#ffcf7a', miner: '#e3955a',
-  gasScoop: '#ff9ce6', battlecruiser: '#ffffff', troopship: '#c9d1dc', hospitalShip: '#8dff7a',
+  probe: '#9fd3ff', surveyor: '#7fe3ff', colonyShip: '#83b99a', freighter: '#ffcf7a', miner: '#e3955a',
+  gasScoop: '#ff9ce6', battlecruiser: '#ffffff', troopship: '#c9d1dc', hospitalShip: '#83b99a',
 };
 
 export function SolarCanvas({ game }: { game: GameState }) {
@@ -64,7 +64,7 @@ function render(ctx: CanvasRenderingContext2D, w: number, h: number, g: GameStat
   const maxAU = view === 'inner' ? INNER_AU : OUTER_AU;
 
   // background
-  ctx.fillStyle = '#03050c';
+  ctx.fillStyle = '#090b0e';
   ctx.fillRect(0, 0, w, h);
   let seed = 7;
   const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
@@ -160,12 +160,12 @@ function render(ctx: CanvasRenderingContext2D, w: number, h: number, g: GameStat
       // Moon & Moonbase
       ctx.fillStyle = '#ddd';
       ctx.beginPath(); ctx.arc(p.x + 7, p.y - 5, 1.8, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = '#3fe0ff';
+      ctx.strokeStyle = '#79b9ce';
       ctx.beginPath(); ctx.arc(p.x + 7, p.y - 5, 5, 0, Math.PI * 2); ctx.stroke();
       hits.push({ id: 'moon', x: p.x + 7, y: p.y - 5 });
     }
     if (hasColony) {
-      ctx.strokeStyle = '#8dff7a';
+      ctx.strokeStyle = '#83b99a';
       ctx.beginPath(); ctx.arc(p.x, p.y, r + 4, 0, Math.PI * 2); ctx.stroke();
     }
     if (b.id === 'mars' && g.threat.status === 'hostile') {
@@ -174,14 +174,14 @@ function render(ctx: CanvasRenderingContext2D, w: number, h: number, g: GameStat
     }
     const sel = selected === b.id || BODY_BY_ID[selected ?? '']?.parent === b.id;
     if (sel) {
-      ctx.strokeStyle = '#ffb000';
+      ctx.strokeStyle = '#d4a45d';
       ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.arc(p.x, p.y, r + 8, 0, Math.PI * 2); ctx.stroke();
       ctx.lineWidth = 1;
     }
     const showLabel = view === 'outer' ? (b.a > 4 || b.id === 'earth' || b.id === 'ceres' || sel) : true;
     if (showLabel) {
-      ctx.fillStyle = known ? (b.id === 'mars' ? '#ff8a6a' : '#b9c7dd') : '#5b6676';
+      ctx.fillStyle = known ? (b.id === 'mars' ? '#ff8a6a' : '#b9c7dd') : '#95a1ad';
       ctx.fillText(known ? b.name.toUpperCase() : '?', p.x, p.y + r + 12);
     }
     // working ships at this body
@@ -194,7 +194,7 @@ function render(ctx: CanvasRenderingContext2D, w: number, h: number, g: GameStat
   }
   // scale hint
   ctx.textAlign = 'left';
-  ctx.fillStyle = '#5b6676';
+  ctx.fillStyle = '#95a1ad';
   ctx.fillText(view === 'inner' ? 'INNER SYSTEM · 1 ring = 1 planet orbit' : 'OUTER SYSTEM · √ scale', 8, h - 8);
   return hits;
 }
@@ -212,3 +212,4 @@ function drawShip(ctx: CanvasRenderingContext2D, x: number, y: number, ang: numb
   ctx.fill();
   ctx.restore();
 }
+

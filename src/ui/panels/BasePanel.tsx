@@ -8,6 +8,7 @@ import {
   terraformForecast, fmtRate, foundersOf, commissioningOf, commissionDaysLeft, COMMISSION_PER_DELIVERY, NITROGEN_SHORT_WORK,
 } from '../../engine';
 import { Bar, Section, Toggle, pct } from '../components/common';
+import { MoonSurface, FlightLead } from '../Command';
 import { BaseScene } from '../components/BaseScene';
 
 export function BasePanel() {
@@ -15,12 +16,16 @@ export function BasePanel() {
   const instId = useGame((s) => s.installationId);
   const inst = game.installations[instId] ?? game.installations.moonbase;
   return (
-    <div className="stack">
-      {inst.isMoonBase && <Objectives game={game} />}
-      <Overview game={game} inst={inst} />
-      <Departments game={game} inst={inst} />
+    <div className="stack installation">
+      <div className="stack vista">
+        <Overview key={inst.id} game={game} inst={inst} />
+        {inst.isMoonBase && <Objectives game={game} />}
+      </div>
+      <div className="stack operations">
+        <Departments game={game} inst={inst} />
+        <DefenceCard game={game} inst={inst} />
+      </div>
       <Resources inst={inst} />
-      <DefenceCard game={game} inst={inst} />
     </div>
   );
 }
@@ -34,7 +39,7 @@ function Overview({ game, inst }: { game: GameState; inst: Installation }) {
   const [editing, setEditing] = useState(false);
   return (
     <section className="panel overview">
-      <BaseScene inst={inst} />
+      {inst.isMoonBase ? <MoonSurface inst={inst} /> : <BaseScene inst={inst} />}
       <div className="overview-title">
         {editing ? (
           <input autoFocus defaultValue={inst.name} onBlur={(e) => { act((s) => renameInstallation(s, inst.id, e.target.value)); setEditing(false); }}
@@ -206,7 +211,7 @@ function Departments({ game, inst }: { game: GameState; inst: Installation }) {
           const tone = !st.online ? 'red' : eff >= 0.95 ? 'green' : eff >= 0.5 ? 'amber' : 'red';
           const go = d === 'research' ? () => setTab('research') : d === 'production' ? () => setTab('build') : d === 'flightDeck' ? () => setTab('fleet') : undefined;
           return (
-            <li key={d} className={`dept dept-${tone}`}>
+            <li tabIndex={-1} id={'dept-' + d} key={d} className={`dept dept-${tone}`}>
               <div className="dept-top">
                 <button className="dept-name" onClick={go} disabled={!go}>{DEPT_NAMES[d]}{go ? ' ›' : ''}</button>
                 <span className="dept-meta">
@@ -281,6 +286,7 @@ function DefenceCard({ game, inst }: { game: GameState; inst: Installation }) {
   const nextWave = raidSize(game, game.threat.wave + 1);
   return (
     <Section title="Defence" className="defence">
+      {inst.isMoonBase && <FlightLead />}
       {game.threat.status === 'hostile' ? (
         <>
           {raids.length ? raids.map((r) => (

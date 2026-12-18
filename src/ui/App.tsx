@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useGame, type SaveInfo } from '../store/useGame';
 import { archiveStats, formatDate, score, serialize, totalPopulation, type GameSettings } from '../engine';
 import { canDownload } from '../platform/download';
+import { FlightLead, StationHeader } from './Command';
 import { TopBar } from './TopBar';
 import { TabBar } from './TabBar';
 import { BasePanel } from './panels/BasePanel';
@@ -63,7 +64,8 @@ function GameShell() {
   return (
     <div className="shell">
       <TopBar />
-      <main ref={mainRef} className="main">
+      <main ref={mainRef} className="main" data-tab={tab}>
+        {tab !== 'base' && <StationHeader tab={tab} />}
         {tab === 'base' && <BasePanel />}
         {tab === 'map' && <MapPanel />}
         {tab === 'fleet' && <FleetPanel />}
@@ -88,7 +90,10 @@ function Toast() {
     return () => window.clearTimeout(id);
   }, [toast]);
   if (!toast) return null;
-  return <div className={`toast toast-${toast.kind}`} role="status" onClick={() => useGame.setState({ toast: null })}>{toast.text}</div>;
+  return <div className={`toast toast-${toast.kind}`} role="status" onClick={() => useGame.setState({ toast: null })}>
+      {toast.text.startsWith('Raid inbound:') && <FlightLead />}
+      {toast.text}
+    </div>;
 }
 
 function StoryModal() {
@@ -218,9 +223,9 @@ function TitleScreen() {
   };
   return (
     <div className="title">
-      <div className="title-stars" />
+      <div className="title-stars" /><small className="credit">AFTER IAN BIRD · 1989</small>
       <div className="title-card">
-        <p className="title-kicker">AFTER IAN BIRD · 1989</p>
+        <p className="title-kicker">SHACKLETON CRATER  /  LUNA</p>
         <h1>MILLENNIUM <span>2.2</span></h1>
         <p className="title-sub">30 January 2200. Earth is dead. Moonbase is all that's left.</p>
         {auto && (

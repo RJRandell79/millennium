@@ -1,13 +1,14 @@
+import { Icon } from './Command';
 import { useGame, type Tab } from '../store/useGame';
 
-const TABS: { id: Tab; label: string; icon: string }[] = [
-  { id: 'base', label: 'Base', icon: '⌂' },
-  { id: 'map', label: 'System', icon: '◎' },
-  { id: 'fleet', label: 'Fleet', icon: '➤' },
-  { id: 'research', label: 'Research', icon: '⚗' },
-  { id: 'build', label: 'Build', icon: '⚙' },
-  { id: 'log', label: 'Log', icon: '✉' },
-  { id: 'archive', label: 'Archive', icon: '❖' },
+const TABS: { id: Tab; label: string }[] = [
+  { id: 'base', label: 'Base' },
+  { id: 'map', label: 'System' },
+  { id: 'fleet', label: 'Fleet' },
+  { id: 'research', label: 'Research' },
+  { id: 'build', label: 'Build' },
+  { id: 'log', label: 'Log' },
+  { id: 'archive', label: 'Archive' },
 ];
 
 export function TabBar() {
@@ -24,8 +25,8 @@ export function TabBar() {
           : t.id === 'archive' && unreadDocs ? String(unreadDocs)
           : t.id === 'research' && idleResearch ? '!' : t.id === 'build' && emptyQueue ? '!' : '';
         return (
-          <button key={t.id} className={`tab ${tab === t.id ? 'active' : ''}`} onClick={() => setTab(t.id)}>
-            <span className="tab-icon">{t.icon}</span>
+          <button key={t.id} aria-current={tab === t.id ? 'page' : undefined} className={`tab ${tab === t.id ? 'active' : ''}`} onClick={() => setTab(t.id)}>
+            <Icon id={t.id} />
             <span className="tab-label">{t.label}</span>
             {badge && <span className="badge">{badge}</span>}
           </button>
