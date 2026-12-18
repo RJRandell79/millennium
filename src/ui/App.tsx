@@ -84,12 +84,13 @@ function GameShell() {
 
 function Toast() {
   const toast = useGame((s) => s.toast);
+  const menuOpen = useGame((s) => s.menuOpen);
   useEffect(() => {
     if (!toast) return;
     const id = window.setTimeout(() => useGame.setState({ toast: null }), toast.kind === 'error' ? 4500 : 2200);
     return () => window.clearTimeout(id);
   }, [toast]);
-  if (!toast) return null;
+  if (!toast || menuOpen) return null;
   return <div className={`toast toast-${toast.kind}`} role="status" onClick={() => useGame.setState({ toast: null })}>
       {toast.text.startsWith('Raid inbound:') && <FlightLead />}
       {toast.text}
@@ -135,6 +136,7 @@ function Menu() {
   const saveSlot = useGame((s) => s.saveSlot);
   const loadSlot = useGame((s) => s.loadSlot);
   const slotInfo = useGame((s) => s.slotInfo);
+  const feedback = useGame((s) => s.toast); // refresh device slot labels after saving
   const downloadSave = useGame((s) => s.downloadSave);
   useGame((s) => s.cloud); // re-render slot labels when cloud saves arrive
   const quit = useGame((s) => s.quit);
@@ -155,6 +157,7 @@ function Menu() {
         <p className="muted small">Seed {game.seed} · {game.settings.difficulty} · {game.settings.varied ? 'varied worlds' : 'classic worlds'}. The game autosaves as you play and whenever you pause or leave.</p>
         <CloudLine />
         <ArchiveStatsLine />
+        {feedback && <p role="status" className={feedback.kind === 'error' ? 'neg' : 'pos'}>{feedback.text}</p>}
         {[1, 2, 3].map((n) => {
           const info = slotInfo(n);
           return (
